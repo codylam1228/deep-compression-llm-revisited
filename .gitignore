@@ -12,3 +12,9 @@ wheels/
 # uv suite
 uv.lock
 .python-version
+
+# data
+data/   
+
+# *.pth
+*.pth

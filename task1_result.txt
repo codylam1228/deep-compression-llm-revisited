@@ -1,0 +1,95 @@
+Using device: cuda
+
+=== Training FP32 baseline (SGD schedule) ===
+Baseline | Epoch 01/30 | Acc 0.9673
+Baseline | Epoch 02/30 | Acc 0.9702
+Baseline | Epoch 03/30 | Acc 0.9742
+Baseline | Epoch 04/30 | Acc 0.9699
+Baseline | Epoch 05/30 | Acc 0.9737
+Baseline | Epoch 06/30 | Acc 0.9777
+Baseline | Epoch 07/30 | Acc 0.9794
+Baseline | Epoch 08/30 | Acc 0.9770
+Baseline | Epoch 09/30 | Acc 0.9782
+Baseline | Epoch 10/30 | Acc 0.9763
+Baseline | Epoch 11/30 | Acc 0.9767
+Baseline | Epoch 12/30 | Acc 0.9799
+Baseline | Epoch 13/30 | Acc 0.9777
+Baseline | Epoch 14/30 | Acc 0.9792
+Baseline | Epoch 15/30 | Acc 0.9773
+Baseline | Epoch 16/30 | Acc 0.9770
+Baseline | Epoch 17/30 | Acc 0.9797
+Baseline | Epoch 18/30 | Acc 0.9757
+Baseline | Epoch 19/30 | Acc 0.9783
+Baseline | Epoch 20/30 | Acc 0.9806
+Baseline | Epoch 21/30 | Acc 0.9845
+Baseline | Epoch 22/30 | Acc 0.9847
+Baseline | Epoch 23/30 | Acc 0.9852
+Baseline | Epoch 24/30 | Acc 0.9857
+Baseline | Epoch 25/30 | Acc 0.9854
+Baseline | Epoch 26/30 | Acc 0.9854
+Baseline | Epoch 27/30 | Acc 0.9854
+Baseline | Epoch 28/30 | Acc 0.9854
+Baseline | Epoch 29/30 | Acc 0.9854
+Baseline | Epoch 30/30 | Acc 0.9854
+Baseline accuracy: 0.9854 | Size: 1.017 MB
+
+=== Pruning (Han et al. 2016 recipe) ===
+Prune round 1 | Epoch 01/03 | Acc 0.9857
+Prune round 1 | Epoch 02/03 | Acc 0.9857
+Prune round 1 | Epoch 03/03 | Acc 0.9857
+Prune round 2 | Epoch 01/03 | Acc 0.9849
+Prune round 2 | Epoch 02/03 | Acc 0.9850
+Prune round 2 | Epoch 03/03 | Acc 0.9852
+Prune round 3 | Epoch 01/03 | Acc 0.9842
+Prune round 3 | Epoch 02/03 | Acc 0.9843
+Prune round 3 | Epoch 03/03 | Acc 0.9842
+Prune round 4 | Epoch 01/03 | Acc 0.9840
+Prune round 4 | Epoch 02/03 | Acc 0.9835
+Prune round 4 | Epoch 03/03 | Acc 0.9835
+Prune round 5 | Epoch 01/03 | Acc 0.9825
+Prune round 5 | Epoch 02/03 | Acc 0.9826
+Prune round 5 | Epoch 03/03 | Acc 0.9829
+Prune round 6 | Epoch 01/03 | Acc 0.9824
+Prune round 6 | Epoch 02/03 | Acc 0.9824
+Prune round 6 | Epoch 03/03 | Acc 0.9823
+Prune round 7 | Epoch 01/03 | Acc 0.9809
+Prune round 7 | Epoch 02/03 | Acc 0.9815
+Prune round 7 | Epoch 03/03 | Acc 0.9826
+Prune round 8 | Epoch 01/03 | Acc 0.9808
+Prune round 8 | Epoch 02/03 | Acc 0.9811
+Prune round 8 | Epoch 03/03 | Acc 0.9819
+Prune round 9 | Epoch 01/03 | Acc 0.9808
+Prune round 9 | Epoch 02/03 | Acc 0.9817
+Prune round 9 | Epoch 03/03 | Acc 0.9816
+Prune round 10 | Epoch 01/03 | Acc 0.9807
+Prune round 10 | Epoch 02/03 | Acc 0.9813
+Prune round 10 | Epoch 03/03 | Acc 0.9814
+Pruned accuracy: 0.9814 | Sparsity: 88.20% | Size: 0.181 MB
+
+=== 5-bit trained quantization ===
+Quant fine-tune | Epoch 01/10 | Acc 0.9807
+Quant fine-tune | Epoch 02/10 | Acc 0.9805
+Quant fine-tune | Epoch 03/10 | Acc 0.9806
+Quant fine-tune | Epoch 04/10 | Acc 0.9805
+Quant fine-tune | Epoch 05/10 | Acc 0.9805
+Quant fine-tune | Epoch 06/10 | Acc 0.9806
+Quant fine-tune | Epoch 07/10 | Acc 0.9808
+Quant fine-tune | Epoch 08/10 | Acc 0.9807
+Quant fine-tune | Epoch 09/10 | Acc 0.9804
+Quant fine-tune | Epoch 10/10 | Acc 0.9808
+Quantized accuracy: 0.9808 | Size: 0.021 MB
+
+=== Huffman coding ===
+
+=== FINAL RESULT (Deep Compression reproduction) ===
+Baseline accuracy : 0.9854 | Size: 1.017 MB
+Final accuracy : 0.9808 | Final size: 0.019 MB
+Compression ratio : 52.90× | Sparsity after pruning: 88.20%
+
+=== Stage Summary ===
+Stage                       | Accuracy | Model Size | Compression Ratio | Sparsity | Time
+----------------------------+----------+------------+-------------------+----------+---------
+FP32 Baseline               | 98.54 %  | 1.017 MB   | 1.00×             | 0.0 %    | 3.44 min
++ Pruning + retraining      | 98.14 %  | 0.181 MB   | 5.61×             | 88.2 %   | 3.59 min
++ 5-bit K-means + fine-tune | 98.08 %  | 0.021 MB   | 49.23×            | —        | 2.53 min
++ Huffman coding (final)    | 98.08 %  | 0.019 MB   | 52.90×            | —        | 0.01 s

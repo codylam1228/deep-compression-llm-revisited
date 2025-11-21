@@ -1,0 +1,34 @@
+Using device: cuda
+=== Loading tokenizer & dataset ===
+=== Loading Qwen2 model (0.5B) ===
+=== Baseline evaluation ===
+Baseline perplexity: 628183.32 | Size: 941.8 MB
+=== Balanced pruning ===
+Round 01 | Remaining weights  395251143/493701376 | Sparsity 19.94% | PPL 11.14
+Round 02 | Remaining weights  316588832/493701376 | Sparsity 35.87% | PPL 5.74
+Round 03 | Remaining weights  253972673/493701376 | Sparsity 48.56% | PPL 5.37
+Round 04 | Remaining weights  203870916/493701376 | Sparsity 58.71% | PPL 6.12
+Round 05 | Remaining weights  163836130/493701376 | Sparsity 66.81% | PPL 7.79
+Round 06 | Remaining weights  131679509/493701376 | Sparsity 73.33% | PPL 6.47
+Round 07 | Remaining weights  106145901/493701376 | Sparsity 78.50% | PPL 9.29
+Round 08 | Remaining weights   85629485/493701376 | Sparsity 82.66% | PPL 8.30
+Round 09 | Remaining weights   69192761/493701376 | Sparsity 85.98% | PPL 8.34
+Hitting target sparsity (85.98%). Stopping additional rounds.
+Pruning finished.
+
+=== Hessian-aware blockwise PTQ ===
+Perplexity after Hessian-aware PTQ: 119458.48
+
+=== FINAL RESULT: Hessian-aware PTQ vs Qwen2-0.5B ===
+Baseline perplexity : 628183.32 | Size: 941.8 MB
+Final perplexity : 119458.48 (blockwise GPTQ-style quantization)
+Final size : 195.951 MB
+Compression ratio : 4.81×
+Final sparsity (pruned stage) : 86.0%
+
+=== Stage Summary ===
+Stage                           | Perplexity | Model Size | Compression Ratio | Sparsity | Time
+--------------------------------+------------+------------+-------------------+----------+---------
+FP32 Baseline                   | 628183.32  | 941.797 MB | 1.00×             | 0.0 %    | 13.90 s
++ Balanced pruning + retraining | 8.34       | 132.027 MB | 7.13×             | 86.0 %   | 2.42 min
++ Hessian-aware PTQ (final)     | 119458.48  | 195.951 MB | 4.81×             | —        | 3.72 s

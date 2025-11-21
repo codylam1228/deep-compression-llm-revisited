@@ -1,0 +1,36 @@
+Using device: cuda
+=== Loading tokenizer & dataset ===
+=== Loading Qwen2 model (0.5B) ===
+=== Baseline evaluation ===
+Baseline perplexity: 628183.32 | Size: 941.8 MB
+=== Adaptive pruning ===
+Round 01 | Remaining weights  395251143/493701376 | Sparsity 19.94% | PPL 8.95
+Round 02 | Remaining weights  316588832/493701376 | Sparsity 35.87% | PPL 5.85
+Round 03 | Remaining weights  253972673/493701376 | Sparsity 48.56% | PPL 5.90
+Round 04 | Remaining weights  204430552/493701376 | Sparsity 58.59% | PPL 6.15
+Round 05 | Remaining weights  164843338/493701376 | Sparsity 66.61% | PPL 6.56
+Round 06 | Remaining weights  133045646/493701376 | Sparsity 73.05% | PPL 7.30
+Round 07 | Remaining weights  107512038/493701376 | Sparsity 78.22% | PPL 7.92
+Round 08 | Remaining weights   86995622/493701376 | Sparsity 82.38% | PPL 9.21
+Round 09 | Remaining weights   70558898/493701376 | Sparsity 85.71% | PPL 14.19
+Round 10 | Remaining weights   57311472/493701376 | Sparsity 88.39% | PPL 8.55
+Round 11 | Remaining weights   46773575/493701376 | Sparsity 90.53% | PPL 8.62
+Reached target sparsity (90.53%). Stopping additional prune rounds.
+Pruning finished.
+
+=== Outlier-aware post-training quantization ===
+Perplexity after PTQ: 261036818.97
+
+=== FINAL RESULT: Outlier-aware PTQ vs Qwen2-0.5B ===
+Baseline perplexity : 628183.32 | Size: 941.8 MB
+Final perplexity : 261036818.97 (post-training, activation-aware, no Huffman)
+Final size : 312.608 MB
+Compression ratio : 3.01×
+Final sparsity (pruned stage) : 90.5%
+
+=== Stage Summary ===
+Stage                           | Perplexity   | Model Size | Compression Ratio | Sparsity | Time
+--------------------------------+--------------+------------+-------------------+----------+---------       
+FP32 Baseline                   | 628183.32    | 941.797 MB | 1.00×             | 0.0 %    | 14.35 s        
++ Adaptive pruning + retraining | 8.62         | 89.266 MB  | 10.55×            | 90.5 %   | 2.99 min       
++ Outlier-aware PTQ (final)     | 261036818.97 | 312.608 MB | 3.01×             | —        | 19.55 s 

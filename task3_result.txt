@@ -1,0 +1,82 @@
+C:\Users\codyl\Desktop\SDSC3001_Term_Paper>uv run task3.py
+Using device: cuda
+=== Loading tokenizer & dataset ===
+=== Loading Qwen2 model (0.5B) ===
+=== Baseline evaluation ===
+Baseline perplexity: 628183.32 | Size: 941.8 MB
+=== Pruning (50 rounds, 30% removal each) ===
+Round 01 | Remaining weights  345932293/493701376 | Sparsity 29.93% | PPL 5.94
+Round 02 | Remaining weights  242733370/493701376 | Sparsity 50.83% | PPL 5.62
+Round 03 | Remaining weights  170506768/493701376 | Sparsity 65.46% | PPL 6.85
+Round 04 | Remaining weights  120285880/493701376 | Sparsity 75.64% | PPL 10.61
+Round 05 | Remaining weights   84659929/493701376 | Sparsity 82.85% | PPL 6.48
+Round 06 | Remaining weights   59708058/493701376 | Sparsity 87.91% | PPL 7.11
+Round 07 | Remaining weights   42313992/493701376 | Sparsity 91.43% | PPL 10.03
+Round 08 | Remaining weights   29964818/493701376 | Sparsity 93.93% | PPL 7.54
+Round 09 | Remaining weights   21210753/493701376 | Sparsity 95.70% | PPL 14.75
+Round 10 | Remaining weights   14995896/493701376 | Sparsity 96.96% | PPL 8.24
+Round 11 | Remaining weights   10689708/493701376 | Sparsity 97.83% | PPL 8.53
+Round 12 | Remaining weights    7600094/493701376 | Sparsity 98.46% | PPL 13.95
+Round 13 | Remaining weights    5438383/493701376 | Sparsity 98.90% | PPL 19.06
+Round 14 | Remaining weights    3876983/493701376 | Sparsity 99.21% | PPL 1589.08
+Round 15 | Remaining weights    2786188/493701376 | Sparsity 99.44% | PPL 61564.63
+Round 16 | Remaining weights    2004320/493701376 | Sparsity 99.59% | PPL 420315.60
+Round 17 | Remaining weights    1452456/493701376 | Sparsity 99.71% | PPL 78218.17
+Round 18 | Remaining weights    1059515/493701376 | Sparsity 99.79% | PPL 115992.19
+Round 19 | Remaining weights     806756/493701376 | Sparsity 99.84% | PPL 93369.00
+Round 20 | Remaining weights     621156/493701376 | Sparsity 99.87% | PPL 68611.77
+Round 21 | Remaining weights     490695/493701376 | Sparsity 99.90% | PPL 54429.41
+Round 22 | Remaining weights     397109/493701376 | Sparsity 99.92% | PPL 718.91
+Round 23 | Remaining weights     333360/493701376 | Sparsity 99.93% | PPL 9434.54
+Round 24 | Remaining weights     317077/493701376 | Sparsity 99.94% | PPL 48998.65
+Round 25 | Remaining weights     306077/493701376 | Sparsity 99.94% | PPL 44176.49
+Round 26 | Remaining weights     298116/493701376 | Sparsity 99.94% | PPL 45203.36
+Round 27 | Remaining weights     292118/493701376 | Sparsity 99.94% | PPL 45644.75
+Round 28 | Remaining weights     288140/493701376 | Sparsity 99.94% | PPL 44757.45
+Round 29 | Remaining weights     285093/493701376 | Sparsity 99.94% | PPL 44124.12
+Round 30 | Remaining weights     283054/493701376 | Sparsity 99.94% | PPL 45965.59
+Round 31 | Remaining weights     281480/493701376 | Sparsity 99.94% | PPL 48548.36
+Round 32 | Remaining weights     280396/493701376 | Sparsity 99.94% | PPL 46449.72
+Round 33 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 48127.14
+Round 34 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 17521.82
+Round 35 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 6492.46
+Round 36 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 2502.32
+Round 37 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 961.45
+Round 38 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 389.08
+Round 39 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 180.54
+Round 40 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 76.17
+Round 41 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 35.63
+Round 42 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 19.09
+Round 43 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 12.20
+Round 44 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 9.81
+Round 45 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 7.97
+Round 46 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 7.21
+Round 47 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 7.07
+Round 48 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 7.50
+Round 49 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 7.09
+Round 50 | Remaining weights     279634/493701376 | Sparsity 99.94% | PPL 7.10
+Pruning finished.
+
+=== Activation-aware Hybrid Quantization ===
+=== Collecting activation importance statistics ===
+Hybrid linear fraction: 21 / 169 layers (12.4 %)
+Quantization finished, starting fine-tuning...
+After quantization fine-tune PPL: 5.76
+=== Huffman Coding ===
+Avg bits per channel weight: 3.66
+Final perplexity after Huffman coding: 57712.43
+
+=== FINAL RESULT Activation-aware Deep Compression vs Qwen2-0.5B ===
+Baseline perplexity : 628183.32 | Size: 941.8 MB
+Final perplexity : 57712.43 (lower is better; activation-aware hybrid quantization)
+Final size : 114.186 MB
+Compression ratio : 8.25 X
+Final sparsity : 99.9%
+
+=== Stage Summary ===
+Stage                                  | Perplexity | Model Size | Compression Ratio | Sparsity | Time
+---------------------------------------+------------+------------+-------------------+----------+----------    
+FP32 Baseline                          | 628183.32  | 941.797 MB | 1.00×             | 0.0 %    | 14.43 s      
++ 50-round pruning + retraining        | 7.10       | 0.586 MB   | 1606.90×          | 99.9 %   | 13.68 min    
++ Activation-aware hybrid quantization | 5.76       | 114.192 MB | 8.25×             | —        | 29.87 min    
++ Huffman coding (final)               | 57712.43   | 114.186 MB | 8.25×             | —        | 0.24 s

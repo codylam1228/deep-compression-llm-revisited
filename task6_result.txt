@@ -1,0 +1,33 @@
+Using device: cuda
+=== Loading tokenizer & dataset ===
+=== Loading Qwen2 model (0.5B) ===
+=== Baseline evaluation ===
+Baseline perplexity: 757762.89 | Size: 941.8 MB
+=== Moderate pruning ===
+Round 01 | Remaining weights  405095652/493701376 | Sparsity 17.95% | PPL 14.17
+Round 02 | Remaining weights  332530904/493701376 | Sparsity 32.65% | PPL 7.56
+Round 03 | Remaining weights  273148541/493701376 | Sparsity 44.67% | PPL 4.67
+Round 04 | Remaining weights  225038846/493701376 | Sparsity 54.42% | PPL 4.89
+Round 05 | Remaining weights  185818407/493701376 | Sparsity 62.36% | PPL 5.43
+Round 06 | Remaining weights  153558188/493701376 | Sparsity 68.90% | PPL 5.76
+Round 07 | Remaining weights  127290389/493701376 | Sparsity 74.22% | PPL 7.21
+Round 08 | Remaining weights  105420523/493701376 | Sparsity 78.65% | PPL 6.46
+Pruning finished.
+
+=== W4A8 hybrid PTQ + short FT ===
+Short FT on quantized weights...
+Perplexity after W4A8 PTQ + FT: 54.30
+
+=== FINAL RESULT: W4A8 PTQ + FT vs Qwen2-0.5B ===
+Baseline perplexity : 757762.89 | Size: 941.8 MB
+Final perplexity : 54.30 (W4A8 activation-aware PTQ + short FT)
+Final size : 218.018 MB
+Compression ratio : 4.32×
+Final sparsity (pruned stage) : 78.6%
+
+=== Stage Summary ===
+Stage                           | Perplexity | Model Size | Compression Ratio | Sparsity | Time
+--------------------------------+------------+------------+-------------------+----------+---------
+FP32 Baseline                   | 757762.89  | 941.797 MB | 1.00×             | 0.0 %    | 17.04 s
++ Moderate pruning + retraining | 6.46       | 201.126 MB | 4.68×             | 78.6 %   | 2.33 min
++ W4A8 PTQ + short FT (final)   | 54.30      | 218.018 MB | 4.32×             | —        | 1.32 min
